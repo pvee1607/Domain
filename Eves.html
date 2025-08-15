@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EveS Jewlery</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#ffffff; --ink:#161616; --muted:#6b7280; --soft:#f5f5f5; --brand:#b88a44; --brand-ink:#6b4a14;
+  --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.08);
+}
+body{margin:0;font-family:Inter,sans-serif;background:var(--bg);color:var(--ink)}
+/* Header */
+.header-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;
+  position:sticky;top:0;
+  background:rgba(255,255,255,.9);
+  backdrop-filter:blur(10px);
+  z-index:100;
+  border-bottom:1px solid #eee
+}
+.menu-btn{
+  background:none;border:none;
+  cursor:pointer;font-size:22px
+}
+.brand{
+  font-family:"Playfair Display",serif;
+  font-weight:700;font-size:22px;
+  text-align:center;flex:1
+}
+.header-actions{
+  display:flex;align-items:center;gap:12px
+}
+.header-actions button{
+  background:none;border:none;
+  cursor:pointer;font-size:18px
+}
+.side-menu{
+  position:fixed;top:0;left:-260px;
+  width:260px;height:100%;
+  background:#fff;
+  box-shadow:2px 0 10px rgba(0,0,0,0.1);
+  padding:20px;
+  transition:left .3s;
+  z-index:200
+}
+.side-menu.open{left:0}
+.side-menu h3{
+  margin-top:0;font-size:18px;
+  border-bottom:1px solid #eee;
+  padding-bottom:8px
+}
+.side-menu a{
+  display:block;padding:10px 0;
+  color:var(--ink);
+  text-decoration:none;
+  border-bottom:1px solid #f0f0f0
+}
+.side-menu a:hover{background:var(--soft)}
+
+/* Responsive tweaks */
+@media(max-width:560px){
+  .brand{font-size:18px}
+  .header-actions button{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header class="header-bar">
+  <button class="menu-btn" id="menuBtn">☰</button>
+  <div class="brand">EveS Jewlery</div>
+  <div class="header-actions">
+    <button id="profileBtn">👤</button>
+    <button id="cartBtn">🛒</button>
+  </div>
+</header>
+<nav class="side-menu" id="sideMenu">
+  <h3>Categories</h3>
+  <a href="chains.html">Chains</a>
+  <a href="earrings.html">Earrings</a>
+  <a href="rings.html">Rings</a>
+  <a href="puresilver.html">Pure Silver</a>
+</nav>
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const sideMenu=document.getElementById('sideMenu');
+menuBtn.addEventListener('click',()=>{
+  sideMenu.classList.toggle('open');
+});
+
+document.getElementById('cartBtn').addEventListener('click',()=>{
+  // This assumes openCart() exists in your main JS
+  if(typeof openCart === 'function') openCart();
+});
+document.getElementById('profileBtn').addEventListener('click',()=>{
+  window.location.href='profile.html';
+});
+</script>
+</body>
+</html>
